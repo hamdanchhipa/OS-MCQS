@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Exam MCQ — Full Preparation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #080c14;
+    --surface: #0f1624;
+    --card: #131d2e;
+    --border: #1e2d47;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --correct: #00e5a0;
+    --text: #dce8f5;
+    --muted: #5a7a9a;
+    --section-color: #00d4ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    padding-bottom: 80px;
+  }
+
+  .progress-bar { height: 3px; background: var(--border); position: fixed; top: 0; left: 0; right: 0; z-index: 300; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width 0.2s; }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 40px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+
+  header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.05rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .header-sub { font-size: 0.72rem; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 3px; }
+  .header-badge { background: var(--accent); color: #000; font-family: 'Space Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
+
+  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  .toc {
+    margin: 32px 0 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .toc h3 { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--accent); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .toc-item { font-size: 0.78rem; color: var(--muted); padding: 4px 0; }
+  .toc-item span { color: var(--accent2); font-weight: 600; }
+
+  .section-header {
+    margin: 44px 0 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-pill {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .section-title { font-size: 1rem; font-weight: 600; color: var(--text); }
+  .section-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  .mcq-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s, transform 0.1s;
+  }
+  .mcq-card:hover { border-color: #2e4060; }
+
+  .q-line { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent2);
+    font-weight: 700;
+    min-width: 34px;
+    padding-top: 3px;
+    letter-spacing: 0.03em;
+  }
+  .q-text { font-weight: 500; color: var(--text); font-size: 0.93rem; }
+
+  .options { padding-left: 48px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    font-size: 0.86rem;
+    color: #8aa5c0;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+  .option:hover { background: #0d1a2a; border-color: var(--border); }
+  .option.correct { background: rgba(0,229,160,0.09); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+  .opt-letter { font-family: 'Space Mono', monospace; font-size: 0.68rem; min-width: 16px; padding-top: 2px; opacity: 0.55; }
+
+  .answer-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: 13px; margin-left: 48px;
+    padding: 5px 13px;
+    background: rgba(0,229,160,0.1);
+    border: 1px solid var(--correct);
+    border-radius: 20px;
+    font-size: 0.76rem;
+    color: var(--correct);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+  }
+
+  .toggle-btn {
+    margin-top: 11px; margin-left: 48px;
+    background: none; border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace; font-size: 0.68rem;
+    padding: 4px 13px; border-radius: 4px; cursor: pointer;
+    letter-spacing: 0.05em; transition: all 0.2s;
+  }
+  .toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .explanation {
+    margin-top: 9px; margin-left: 48px;
+    font-size: 0.81rem; color: #8aa5c0;
+    background: rgba(0,212,255,0.04);
+    border-left: 2px solid var(--accent);
+    padding: 8px 13px;
+    border-radius: 0 5px 5px 0;
+    display: none;
+    line-height: 1.6;
+  }
+
+  .stats { display: flex; gap: 20px; flex-wrap: wrap; padding: 20px 0 6px; }
+  .stat { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+  .stat b { color: var(--accent); }
+
+  footer { text-align: center; padding: 48px; font-size: 0.72rem; color: #2a3d55; font-family: 'Space Mono', monospace; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<header>
+  <div>
+    <h1>// OS EXAM — MCQ PREP</h1>
+    <div class="header-sub">Operating System Concepts · Silberschatz &amp; Galvin © 2015 · All 6 Lectures</div>
+  </div>
+  <div class="header-badge" id="qbadge">— Qs</div>
+</header>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat">Total Questions: <b id="total">—</b></div>
+    <div class="stat">Chapters: <b>1 – 5</b></div>
+    <div class="stat">Tip: Click any option or "Show Explanation" to study</div>
+  </div>
+
+  <div class="toc">
+    <h3>// TABLE OF CONTENTS</h3>
+    <div class="toc-grid">
+      <div class="toc-item"><span>Ch.1</span> Introduction &amp; OS Basics</div>
+      <div class="toc-item"><span>Ch.2</span> OS Structure &amp; Services</div>
+      <div class="toc-item"><span>Ch.3a</span> Process Concept &amp; PCB</div>
+      <div class="toc-item"><span>Ch.3b</span> Inter-Process Communication</div>
+      <div class="toc-item"><span>Ch.4</span> Threads &amp; Multithreading</div>
+      <div class="toc-item"><span>Ch.5</span> CPU Scheduling Algorithms</div>
+      <div class="toc-item"><span>Mixed</span> Tricky Cross-Topic MCQs</div>
+    </div>
+  </div>
+
+  <div id="mcqs"></div>
+</div>
+
+<footer>Study hard — you already know this. Good luck! 🚀</footer>
+
+<script>
+const data = [
+
+{ section: "Ch.1 — Introduction & OS Basics", tag: "CHAPTER 1", questions: [
+
+{ q: "What is an Operating System?",
+  opts: ["A hardware component that runs the CPU", "An interface between a computer user and computer hardware", "A programming language", "A type of database"],
+  ans: 1, exp: "An OS is an interface between a computer user and computer hardware, performing tasks like file management, memory management, process management, and I/O control." },
+
+{ q: "Which of the following is NOT a goal of an Operating System?",
+  opts: ["Execute user programs", "Make the computer convenient to use", "Manufacture hardware components", "Use the computer hardware efficiently"],
+  ans: 2, exp: "OS goals are: execute user programs, make the system convenient to use, and use hardware efficiently. Manufacturing hardware is not an OS goal." },
+
+{ q: "The bootstrap program at computer startup is typically stored in:",
+  opts: ["RAM", "Hard disk", "ROM or EPROM (firmware)", "The CPU registers"],
+  ans: 2, exp: "The bootstrap program is stored in ROM or EPROM, generally known as firmware. It initializes the system and loads the OS kernel." },
+
+{ q: "What does the bootstrap program do at power-up?",
+  opts: ["Saves all user files", "Initializes all aspects of the system and loads the OS kernel", "Runs user applications", "Formats the hard drive"],
+  ans: 1, exp: "Bootstrap program: loaded at power-up or reboot, initializes all aspects of the system, and loads the OS kernel to start execution." },
+
+{ q: "How does a device controller notify the CPU that it has finished its operation?",
+  opts: ["By writing to main memory directly", "By causing an interrupt", "By sending a message through the OS", "By stopping the clock"],
+  ans: 1, exp: "A device controller informs the CPU it has finished its operation by causing an interrupt." },
+
+{ q: "A trap or exception is best described as:",
+  opts: ["A hardware failure", "A software-generated interrupt caused by an error or a user request", "A type of memory overflow", "A CPU scheduling event"],
+  ans: 1, exp: "A trap or exception is a software-generated interrupt caused either by an error (e.g., division by zero) or a user request (system call)." },
+
+{ q: "An OS is said to be 'interrupt driven' because:",
+  opts: ["It uses only interrupts for I/O", "It waits idle and responds to events via interrupts rather than polling", "It constantly polls all devices", "It interrupts user programs frequently"],
+  ans: 1, exp: "A modern OS sits idle if nothing needs to be done and responds when an event occurs via an interrupt — it is interrupt-driven, not polling-driven." },
+
+{ q: "Which of the following is a kernel structuring approach?",
+  opts: ["Monolithic, Layered, Microkernel, Modular", "Sequential, Parallel, Distributed, Embedded", "FCFS, SJF, RR, Priority", "User-mode, Kernel-mode, Real-mode, Protected-mode"],
+  ans: 0, exp: "The four kernel structuring approaches are: Monolithic, Layered, Microkernel, and Modular." },
+
+{ q: "Which OS activity involves allocating resources, creating/deleting processes, and providing IPC mechanisms?",
+  opts: ["Memory Management", "Storage Management", "Process Management", "Security Management"],
+  ans: 2, exp: "Process Management involves: allocating resources, creating/deleting processes, pausing/resuming processes, and providing IPC mechanisms." },
+
+{ q: "Memory Management involves which of the following OS activities?",
+  opts: ["Managing file directories", "Keeping track of which memory parts are used and by whom, and allocating/deallocating memory", "Handling interrupt vectors", "Managing device drivers"],
+  ans: 1, exp: "Memory management: tracks which parts of memory are used and by whom, decides which processes/data move in/out of memory, allocates/deallocates memory." },
+
+{ q: "Which of the following is NOT a threat mentioned under Protection and Security?",
+  opts: ["Trojan Horse", "Logic Bomb", "Trap Door", "Blue Screen"],
+  ans: 3, exp: "Security threats mentioned: Trojan Horse, Logic Bomb, Trap Door, Denial-of-Service. Blue Screen is a crash symptom, not a named threat category." },
+
+{ q: "Advantages of a Distributed System include:",
+  opts: ["Reduced computation speed", "Increased computation speed, functionality, data availability, and reliability", "Requires only one physical machine", "No networking needed"],
+  ans: 1, exp: "Distributed systems provide: access to various resources, increased computation speed, functionality, data availability, and reliability." },
+
+{ q: "What is the common term for the OS program that resides in memory and manages the system?",
+  opts: ["Compiler", "Shell", "Kernel", "Bootloader"],
+  ans: 2, exp: "The Kernel is the core OS program that resides in memory; it is the common name for the OS program." },
+
+{ q: "How does multiprogramming increase CPU utilization?",
+  opts: ["By running faster clock speeds", "By keeping multiple jobs in memory so the CPU always has something to execute when one process waits", "By using multiple CPUs", "By reducing memory usage"],
+  ans: 1, exp: "Multiprogramming increases CPU utilization by keeping a subset of jobs in memory. When one job waits (e.g., for I/O), the CPU switches to another." },
+
+{ q: "In the storage-device hierarchy, which is the fastest and most expensive storage?",
+  opts: ["Secondary Storage (HDD)", "RAM", "CPU Registers / Cache", "Optical disk"],
+  ans: 2, exp: "The storage hierarchy from fastest/most expensive to slowest/cheapest: CPU/Cache → RAM → Secondary Storage. CPU registers are at the top." },
+
+]},
+
+{ section: "Ch.2 — OS Structure, Services & System Calls", tag: "CHAPTER 2", questions: [
+
+{ q: "Which type of multiprocessing assigns each processor a specific task with a master processor controlling the system?",
+  opts: ["Symmetric Multiprocessing (SMP)", "Asymmetric Multiprocessing (AMP)", "Clustered Multiprocessing", "Distributed Multiprocessing"],
+  ans: 1, exp: "Asymmetric Multiprocessing: each processor assigned a specific task; master processor schedules work for slave processors." },
+
+{ q: "In Symmetric Multiprocessing (SMP):",
+  opts: ["One processor is the master", "Each processor can perform all tasks and all serve as peers", "Only one processor does I/O", "Processors cannot share memory"],
+  ans: 1, exp: "In SMP, each processor can perform all tasks within the OS, all serve as peers — no master-slave relationship." },
+
+{ q: "Clustered systems share storage via:",
+  opts: ["A shared CPU", "A Storage-Area Network (SAN)", "A single bus", "Shared RAM modules"],
+  ans: 1, exp: "Clustered systems are multiple systems working together and sharing storage via a Storage-Area Network (SAN)." },
+
+{ q: "In Asymmetric Clustering, one machine is in:",
+  opts: ["Active mode", "Hot-standby mode", "Sleep mode", "Kernel mode"],
+  ans: 1, exp: "Asymmetric Clustering: one machine is in hot-standby mode, ready to take over if the active machine fails." },
+
+{ q: "In Symmetric Clustering:",
+  opts: ["One node monitors all others", "Multiple nodes run applications and monitor each other", "Only one node is active at a time", "Nodes do not communicate"],
+  ans: 1, exp: "Symmetric Clustering: multiple nodes are all running applications and monitoring each other." },
+
+{ q: "Embedded systems are designed to:",
+  opts: ["Perform general-purpose computing", "Perform very specific tasks with little or no user interface", "Run multiple user applications", "Provide a full desktop GUI"],
+  ans: 1, exp: "Embedded systems are designed to perform very specific tasks. They usually have little/no user interface and run on primitive systems." },
+
+{ q: "What are the two types of User-OS Interface?",
+  opts: ["Kernel Mode and User Mode", "Command-Line Interface (CLI) and Graphical User Interface (GUI)", "Shell and API", "System calls and signals"],
+  ans: 1, exp: "Two user interface types: CLI (Command-Line Interface) and GUI (Graphical User Interface)." },
+
+{ q: "Why are APIs preferred over direct system calls by programmers?",
+  opts: ["APIs are faster than system calls", "APIs hide the details of OS interface from the programmer and are easier to use", "APIs don't need the OS", "System calls are insecure"],
+  ans: 1, exp: "APIs hide the OS interface details from the programmer, are portable, and are easier to use. Details managed by run-time support library." },
+
+{ q: "The three most common APIs are:",
+  opts: ["BIOS, UEFI, DOS", "Win32 API, POSIX API, Java API (JVM)", "HTTP, FTP, SMTP", "Shell, Bash, Zsh"],
+  ans: 1, exp: "The three most common APIs: Win32 API (Windows), POSIX API (POSIX-based systems), Java API (JVM)." },
+
+{ q: "System calls allow user programs to:",
+  opts: ["Directly manipulate hardware", "Request the OS to perform privileged instructions on their behalf", "Bypass the kernel", "Access other users' files without restriction"],
+  ans: 1, exp: "System calls let user programs request the OS to perform privileged instructions. This prevents misuse of hardware." },
+
+{ q: "In dual-mode operation, when is the mode bit set to 0 (kernel mode)?",
+  opts: ["When user programs are running normally", "When the processor is executing a system call (kernel mode)", "When the computer is idle", "When memory is being allocated"],
+  ans: 1, exp: "Mode bit = 0 means kernel mode (system mode), where all instructions can be executed. Mode bit = 1 means user mode." },
+
+{ q: "What does 'dispatch latency' refer to?",
+  opts: ["Time taken to load a program from disk", "Time it takes for the dispatcher to stop one process and start another", "Delay caused by a network interrupt", "Time for a context switch in threads"],
+  ans: 1, exp: "Dispatch latency is the time it takes for the dispatcher to stop one process and start another running." },
+
+{ q: "Which is NOT a type of system call category?",
+  opts: ["File Management", "Device Management", "Process Control", "Compiler Execution"],
+  ans: 3, exp: "System call types: Process Control, File Management, Device Management, Information Maintenance, Communication, Protection. Compiler Execution is not a system call type." },
+
+{ q: "Advantages of Multiprocessor Systems include:",
+  opts: ["Increased cost and complexity only", "Increased Throughput, Economy of Scale, Increased Reliability, and Fault Tolerance", "Reduced computation speed", "Single point of failure"],
+  ans: 1, exp: "Multiprocessor advantages: Increased Throughput, Economy of Scale, Increased Reliability, Graceful Degradation, Fault Tolerance." },
+
+{ q: "System Programs include which of the following?",
+  opts: ["Only compilers", "Compilers, Assemblers, Debuggers, Interpreters, and Application Programs", "Only the OS kernel", "Only user applications"],
+  ans: 1, exp: "System Programs include: status information tools, file manipulation, file modification, communication, program loading/execution, programming language support (compilers, assemblers, debuggers, interpreters)." },
+
+{ q: "In the CLI, which method allows commands to be added easily without modifying the interpreter?",
+  opts: ["Built-in commands", "System Programs (locate and execute files for commands)", "GUI overlays", "API calls"],
+  ans: 1, exp: "When commands are implemented as system programs, the interpreter just locates and loads the file — new commands can be added easily without changing the interpreter." },
+
+]},
+
+{ section: "Ch.3a — Process Concept, PCB & Scheduling", tag: "CHAPTER 3A", questions: [
+
+{ q: "A process is best defined as:",
+  opts: ["A program stored on disk", "A program in execution", "An executable file", "A thread of control"],
+  ans: 1, exp: "A process is a program in execution. A program becomes a process when loaded into memory and preparatory tasks are carried out." },
+
+{ q: "Which of the following is NOT one of the five process states?",
+  opts: ["New", "Ready", "Suspended", "Terminated"],
+  ans: 2, exp: "The five process states are: New, Ready, Running, Waiting, and Terminated. 'Suspended' is not one of the standard five." },
+
+{ q: "In the 'Waiting' state, a process is:",
+  opts: ["Being created", "Waiting to be assigned to a processor", "Currently executing instructions", "Waiting for some event to occur (e.g., I/O completion)"],
+  ans: 3, exp: "Waiting state: the process is waiting for some event to occur, such as I/O completion or a signal." },
+
+{ q: "How many processes can be in the 'Running' state on a single CPU at one instant?",
+  opts: ["As many as needed", "Only one", "Two", "Depends on the OS"],
+  ans: 1, exp: "Only ONE process can be in the Running state per CPU at any instant. With two CPUs, two processes can run simultaneously." },
+
+{ q: "Which section of a process contains global variables?",
+  opts: ["Text Section", "Stack", "Data Section", "Heap"],
+  ans: 2, exp: "Data Section contains global variables. Stack contains temporary data (function params, return addresses, local variables). Heap has dynamic memory. Text has program code." },
+
+{ q: "Which section of a process contains memory dynamically allocated during execution?",
+  opts: ["Stack", "Text Section", "Data Section", "Heap"],
+  ans: 3, exp: "The Heap contains memory dynamically allocated during process execution (e.g., malloc in C)." },
+
+{ q: "The Process Control Block (PCB) is also known as:",
+  opts: ["Program Control Buffer", "Task Control Block", "Process Cache Block", "Processor Control Bridge"],
+  ans: 1, exp: "The PCB is also known as the Task Control Block. It represents each process in the OS." },
+
+{ q: "Which of the following is NOT stored in the PCB?",
+  opts: ["Process Identifier (PID)", "Program Counter", "Source code of the program", "I/O Status Information"],
+  ans: 2, exp: "PCB contains: PID, Process State, Priority, Program Counter, Memory Pointers, Context Data, I/O Status Info, Accounting Info. Source code is NOT stored in the PCB." },
+
+{ q: "What does the Program Counter in the PCB store?",
+  opts: ["The number of instructions executed", "The address of the next instruction to be executed", "The priority of the process", "The amount of CPU time used"],
+  ans: 1, exp: "The Program Counter in the PCB stores the address of the next instruction to be executed." },
+
+{ q: "Accounting Information in the PCB refers to:",
+  opts: ["Financial billing of the user", "Amount of CPU used, time limits, etc.", "Number of files opened", "Network bandwidth used"],
+  ans: 1, exp: "Accounting Information includes: amount of CPU time used, time limits, account numbers, etc." },
+
+{ q: "Context Switch overhead occurs because:",
+  opts: ["The CPU becomes faster", "The system does no useful work while switching between processes", "Memory is freed during switch", "Interrupts are disabled"],
+  ans: 1, exp: "Context switch time is considered overhead because the system does no useful work while switching — it just saves and restores state." },
+
+{ q: "In Multiprogramming, the system switches to another process when:",
+  opts: ["A time quantum expires", "The current process enters the waiting state (e.g., waits for I/O)", "The user presses a key", "The process uses too much memory"],
+  ans: 1, exp: "Multiprogramming switches to another process when the current process must enter the waiting state (e.g., waiting for I/O response)." },
+
+{ q: "In Time-Sharing (multitasking), process switching occurs:",
+  opts: ["Only when a process waits for I/O", "So frequently (e.g., every 10ms) that users can interact with each running process", "Only when a process terminates", "Only on interrupt"],
+  ans: 1, exp: "Time-sharing switches processes so frequently (e.g., every 10ms) that users can interact with each process while it is running." },
+
+{ q: "The Long-Term Scheduler controls:",
+  opts: ["Which process gets the CPU next", "The degree of multiprogramming — which processes enter the ready queue", "Context switches", "Memory page replacement"],
+  ans: 1, exp: "Long-Term Scheduler controls the degree of multiprogramming — it selects which processes are brought into the ready queue from the job pool." },
+
+{ q: "The Short-Term Scheduler (CPU Scheduler):",
+  opts: ["Selects which process to bring into memory", "Selects a process from the ready queue to give the CPU to, very frequently", "Handles swapping of processes", "Manages I/O queues"],
+  ans: 1, exp: "Short-Term Scheduler selects which process is executed next (from the ready queue) and allocates the CPU. It runs very frequently." },
+
+{ q: "Medium-Term Scheduling involves:",
+  opts: ["Selecting the next process to run", "Swapping processes in and out of memory to improve the process mix and prevent thrashing", "Managing the job queue", "Handling hardware interrupts"],
+  ans: 1, exp: "Medium-Term Scheduler does swapping: removes (swap-out) inactive processes from memory and reintroduces (swap-in) them later to reduce thrashing." },
+
+{ q: "Thrashing occurs when:",
+  opts: ["Too many CPU-bound processes are running", "The degree of multiprogramming is too high and processes spend more time swapping than executing", "Memory is too large", "The CPU is idle"],
+  ans: 1, exp: "Thrashing happens when the degree of multiprogramming is too high — processes spend more time swapping pages/processes than doing useful work." },
+
+{ q: "An I/O-bound process is one that:",
+  opts: ["Spends more time doing computations", "Spends more time doing I/O than computations", "Never accesses I/O devices", "Uses 100% CPU time"],
+  ans: 1, exp: "I/O-bound process: spends more time doing I/O than computations. CPU-bound process: spends more time doing computations." },
+
+{ q: "Which queue contains ALL processes in the system?",
+  opts: ["Ready Queue", "Device Queue", "Job Queue", "Scheduling Queue"],
+  ans: 2, exp: "Job Queue: consists of all processes in the system. Ready Queue: processes in main memory in ready state. Device Queue: processes waiting for I/O devices." },
+
+{ q: "When creating a new process, which step comes first?",
+  opts: ["Initialize the PCB", "Assign a unique process identifier (PID)", "Allocate memory space", "Set scheduling linkage"],
+  ans: 1, exp: "Process creation steps: (1) Assign unique PID, (2) Allocate memory space, (3) Initialize PCB, (4) Set scheduling linkage, (5) Create/expand data structures." },
+
+]},
+
+{ section: "Ch.3b — Inter-Process Communication (IPC)", tag: "CHAPTER 3B", questions: [
+
+{ q: "An Independent Process is one that:",
+  opts: ["Shares data with other processes", "Cannot affect or be affected by the execution of another process", "Requires IPC to function", "Always cooperates with other processes"],
+  ans: 1, exp: "Independent Process: cannot affect or be affected by the execution of another process. It does not share data with others." },
+
+{ q: "Which of the following is a reason for Cooperating Processes?",
+  opts: ["To reduce CPU speed", "Information Sharing, Computation Speedup, Modularity, and Convenience", "To eliminate the need for an OS", "To prevent multitasking"],
+  ans: 1, exp: "Reasons for cooperating processes: Information Sharing, Computation Speedup (parallelism), Modularity, and Convenience (user working on many tasks)." },
+
+{ q: "The two models of Inter-Process Communication (IPC) are:",
+  opts: ["Polling and Interrupts", "Shared Memory and Message Passing", "Pipes and Sockets", "Semaphores and Mutexes"],
+  ans: 1, exp: "The two IPC models are: Shared Memory and Message Passing." },
+
+{ q: "In the Shared Memory model, where does the shared memory region reside?",
+  opts: ["In the kernel space only", "Usually in the address space of the process that creates it", "In a separate hardware module", "In ROM"],
+  ans: 1, exp: "In Shared Memory IPC, the shared region usually resides in the address space of the process that creates it. Other processes attach to it." },
+
+{ q: "The Producer-Consumer problem is commonly used to explain:",
+  opts: ["CPU scheduling", "The shared-memory IPC model", "Thread creation", "Memory management"],
+  ans: 1, exp: "The Producer-Consumer problem is used to explain the shared-memory model — one process produces data, another consumes it via a shared buffer." },
+
+{ q: "In Shared Memory IPC, why must the producer and consumer be synchronized?",
+  opts: ["To avoid wasting CPU cycles", "To prevent the consumer from consuming data that hasn't been produced yet", "To manage memory allocation", "To handle interrupts"],
+  ans: 1, exp: "Synchronization is necessary so the consumer does not consume data before it has been produced/updated by the producer." },
+
+{ q: "In Message Passing, the minimum required operations are:",
+  opts: ["read() and write()", "send(message) and receive(message)", "open() and close()", "fork() and exec()"],
+  ans: 1, exp: "Message passing requires at least two operations: send(message) and receive(message)." },
+
+{ q: "If a message is fixed size, which statement is TRUE?",
+  opts: ["It is easier for the programmer but harder for system implementation", "It is easier for system implementation but harder for the programmer", "Both implementation and programming are easy", "Neither implementation nor programming is affected"],
+  ans: 1, exp: "Fixed size: easier for system implementation, harder for programmer. Variable size: harder for system implementation, easier for programmer." },
+
+{ q: "In Direct Communication, which is a disadvantage?",
+  opts: ["Links are not automatically established", "Each pair of processes has multiple links", "Must know the exact name/ID of the other process (hard-coding is not desirable)", "Messages cannot be variable size"],
+  ans: 2, exp: "Direct Communication disadvantage: processes must name each other explicitly (hard-coded IDs), which reduces modularity and flexibility." },
+
+{ q: "In Indirect Communication, processes communicate via:",
+  opts: ["Direct name references", "Mailboxes or ports with unique IDs", "Shared registers", "Interrupt signals"],
+  ans: 1, exp: "Indirect Communication: messages are sent to and received from mailboxes or ports. Each mailbox has a unique ID." },
+
+{ q: "In Indirect Communication, two processes can communicate only if:",
+  opts: ["They are on the same CPU", "They share a common mailbox", "They have the same priority", "They are created by the same parent"],
+  ans: 1, exp: "In Indirect Communication, processes can communicate only if they share a common mailbox." },
+
+{ q: "In Blocking (Synchronous) Send:",
+  opts: ["Sender sends and immediately continues", "Sender is blocked until the message is received by the receiver or mailbox", "Sender only sends if buffer is full", "Sender ignores acknowledgment"],
+  ans: 1, exp: "Blocking Send: the sender is blocked (suspended) until the message is received by the receiving process or by the mailbox." },
+
+{ q: "In Non-blocking (Asynchronous) Receive:",
+  opts: ["Receiver waits indefinitely for a message", "Receiver retrieves either a valid message or null (doesn't block)", "Receiver is always suspended", "Receiver gets all messages at once"],
+  ans: 1, exp: "Non-blocking Receive: the receiver retrieves either a valid message (if available) or a null — it does not block." },
+
+{ q: "Zero Capacity buffering in message passing means:",
+  opts: ["Infinite messages can wait in the queue", "Up to n messages can be queued", "No messages can wait — sender must block until receiver gets the message", "Messages are discarded if not received"],
+  ans: 2, exp: "Zero Capacity: no messages can wait in the link. Sender MUST block until the recipient receives the message (rendezvous)." },
+
+{ q: "Unbounded Capacity buffering means:",
+  opts: ["Sender always blocks", "Queue has infinite length — sender never blocks", "Only one message at a time", "Messages are lost if queue is full"],
+  ans: 1, exp: "Unbounded Capacity: the queue has infinite (conceptually) length — the sender will never block." },
+
+{ q: "Compared to Message Passing, Shared Memory is:",
+  opts: ["Slower because it always uses system calls", "Faster for data exchange once established, as no kernel intervention is needed after setup", "Better for intercomputer communication", "More secure"],
+  ans: 1, exp: "Shared Memory is faster — once the shared region is established, processes exchange data directly without kernel intervention. Message Passing requires system calls each time." },
+
+{ q: "Message Passing is preferred for:",
+  opts: ["Exchanging large amounts of data within the same system", "Intercomputer (distributed) communication — easier to implement across machines", "Maximum speed", "Direct memory sharing"],
+  ans: 1, exp: "Message Passing is easier to implement for intercomputer communication (distributed systems). Shared Memory is better for same-system, large data exchange." },
+
+{ q: "In Indirect Communication, if P1 sends to mailbox A shared by P2 and P3, who receives?",
+  opts: ["Always P2", "Always P3", "It depends on OS policy (e.g., allow only 2 processes, one receiver at a time, or arbitrary selection)", "Both P2 and P3 receive copies"],
+  ans: 2, exp: "The OS can handle this by: allowing at most 2 processes per link, allowing only one receive at a time, or arbitrary selection with sender notification." },
+
+]},
+
+{ section: "Ch.4 — Threads & Multithreading", tag: "CHAPTER 4", questions: [
+
+{ q: "A thread is best described as:",
+  opts: ["A separate process with its own address space", "A fundamental unit of CPU utilization — a sequential execution stream within a process", "A type of system call", "A memory allocation unit"],
+  ans: 1, exp: "A thread is the fundamental unit of CPU utilization that defines a sequential execution stream within a process." },
+
+{ q: "A traditional single-threaded process can perform:",
+  opts: ["Multiple tasks simultaneously", "Only one task at a time", "As many tasks as there are CPUs", "Tasks only if it has a GUI"],
+  ans: 1, exp: "A traditional process has a single thread of control, so it can perform only one task at a time." },
+
+{ q: "What does a thread share with other threads in the same process?",
+  opts: ["Stack and registers", "Program Counter and stack only", "Code section, data section, and OS resources", "Its own private address space"],
+  ans: 2, exp: "Threads within the same process share: code section, data section, and OS resources (files, signals). Each thread has its own stack, registers, and PC." },
+
+{ q: "What does each thread have that is private to it?",
+  opts: ["Code section and data section", "Its own Thread ID, Program Counter, registers, and stack", "Heap memory", "All global variables"],
+  ans: 1, exp: "Each thread has its own: Thread ID, Program Counter, register set, and stack. Everything else (code, data, heap) is shared." },
+
+{ q: "Why does each thread need its own stack?",
+  opts: ["For security isolation", "Because threads can call different functions with different execution histories", "To store the process ID", "To access shared memory"],
+  ans: 1, exp: "Each thread needs its own stack because it can call different functions/procedures with a different execution history (different return addresses, local variables)." },
+
+{ q: "Thread Control Block (TCB) contains:",
+  opts: ["Process ID, memory map, open files", "Thread ID, program counter, registers, stack, and small control block", "Only the thread priority", "Global variable list"],
+  ans: 1, exp: "TCB contains: Thread ID, Program Counter, registers, stack, and a small control block. Much smaller than a PCB." },
+
+{ q: "Creating a new thread is cheaper than creating a new process because:",
+  opts: ["Threads run in kernel mode", "Thread creation only allocates a small structure (TCB, stack, registers) — no need to allocate a full memory map", "Threads don't need a CPU", "Threads share the OS kernel directly"],
+  ans: 1, exp: "Thread creation is lightweight — only TCB, stack, and registers needed. Process creation requires full PCB, memory map (heap, data, text, stack), open files list, etc." },
+
+{ q: "In the context of threads, a process acts as:",
+  opts: ["The execution unit", "A container that groups resources (address space, files) for threads", "A hardware component", "A scheduling unit"],
+  ans: 1, exp: "Processes group resources together (address space, accounting, etc.). Threads are the entities scheduled for execution on the CPU." },
+
+{ q: "Which multithreading model maps many user threads to a single kernel thread?",
+  opts: ["One-to-One", "Many-to-Many", "Many-to-One", "Kernel-to-User"],
+  ans: 2, exp: "Many-to-One: many user-level threads mapped to single kernel thread. If one thread blocks, ALL block. Few systems use this model now." },
+
+{ q: "A disadvantage of the Many-to-One model is:",
+  opts: ["Too many kernel threads are created", "One blocking thread causes all threads to block, and no true parallelism on multicore", "Too complex to implement", "Cannot use GUI applications"],
+  ans: 1, exp: "Many-to-One disadvantage: one thread blocking causes all to block. Also, multiple threads cannot run in parallel on multicore since only one is in the kernel at a time." },
+
+{ q: "Examples of One-to-One threading model include:",
+  opts: ["Solaris Green Threads", "GNU Portable Threads", "Windows and Linux", "Only Java threads"],
+  ans: 2, exp: "One-to-One model examples: Windows and Linux. Each user thread maps to a kernel thread, providing more concurrency." },
+
+{ q: "The Many-to-Many model allows:",
+  opts: ["Only one user thread per kernel thread", "Many user threads to map to many kernel threads — OS creates sufficient kernel threads", "Only kernel threads to be created", "User threads to bypass the kernel"],
+  ans: 1, exp: "Many-to-Many: many user threads map to many kernel threads. OS can create a sufficient number — avoids both blocking problem and kernel thread overhead." },
+
+{ q: "User-level threads are managed by:",
+  opts: ["The OS kernel directly", "User-level libraries, without kernel knowledge or involvement", "Hardware thread management units", "The CPU scheduler"],
+  ans: 1, exp: "User-level threads are implemented in user-level libraries. The kernel knows nothing about them — it sees the process as single-threaded." },
+
+{ q: "Kernel-level threads are managed by:",
+  opts: ["User-level libraries only", "The OS kernel, which maintains a thread table for all threads in the system", "The CPU hardware", "The compiler"],
+  ans: 1, exp: "Kernel-level threads: the kernel knows about and manages threads. It maintains a thread table (in addition to process table). System calls create/manage threads." },
+
+{ q: "The three primary thread libraries mentioned are:",
+  opts: ["Win32, POSIX, COM", "POSIX Pthreads, Windows threads, Java threads", "Linux pthreads, Mac threads, Android threads", "C threads, C++ threads, Python threads"],
+  ans: 1, exp: "The three primary thread libraries: POSIX Pthreads, Windows threads, Java threads." },
+
+{ q: "Which of the following is a benefit of multithreaded programming for a word processor?",
+  opts: ["Uses less memory", "Separate threads can handle display, keyboard input, and spell-check simultaneously", "Runs only one operation at a time", "Eliminates the need for the OS"],
+  ans: 1, exp: "A word processor can use: Thread 1 for displaying graphics, Thread 2 for reading keystrokes, Thread 3 for spelling/grammar check — all concurrently." },
+
+{ q: "Threads also exist in the five process states. Which is TRUE?",
+  opts: ["Threads only have two states: running and waiting", "Threads can be in New, Ready, Running, Waiting, and Terminated states", "Threads have no states", "Threads only have a running state"],
+  ans: 1, exp: "Like processes, threads can be in one of the five states: New, Ready, Running, Waiting, and Terminated." },
+
+{ q: "The most time-consuming activity when creating a process is:",
+  opts: ["Assigning a PID", "Allocating and managing the memory map (heap, data, text, stack)", "Setting up the PCB", "Registering with the scheduler"],
+  ans: 1, exp: "Allocating and managing the memory map is typically the most time-consuming activity when creating a process. Thread creation avoids this." },
+
+]},
+
+{ section: "Ch.5 — CPU Scheduling Algorithms", tag: "CHAPTER 5", questions: [
+
+{ q: "CPU scheduling decisions occur when a process switches from running to waiting. This scheduling is:",
+  opts: ["Preemptive", "Nonpreemptive", "Round Robin", "Priority-based"],
+  ans: 1, exp: "Scheduling under conditions 1 (running→waiting) and 4 (terminates) is NONPREEMPTIVE. All other conditions (running→ready, waiting→ready) are preemptive." },
+
+{ q: "Preemptive scheduling occurs when a process switches from:",
+  opts: ["Running to Waiting", "Running to Terminated", "Running to Ready, OR Waiting to Ready", "New to Ready"],
+  ans: 2, exp: "Preemptive: running→ready state (time quantum expired or higher priority arrives) OR waiting→ready state. Nonpreemptive: running→waiting or termination." },
+
+{ q: "The Dispatcher is responsible for:",
+  opts: ["Choosing which process runs next", "Giving control of the CPU to the process selected by the scheduler (context switch, switch to user mode, jump to restart location)", "Managing memory allocation", "Handling I/O interrupts"],
+  ans: 1, exp: "Dispatcher: gives CPU control to the selected process — involves switching context, switching to user mode, and jumping to the correct location." },
+
+{ q: "Which scheduling criterion measures the number of processes completing execution per unit time?",
+  opts: ["CPU Utilization", "Throughput", "Turnaround Time", "Response Time"],
+  ans: 1, exp: "Throughput = number of processes that complete their execution per time unit." },
+
+{ q: "Turnaround time is defined as:",
+  opts: ["Time spent waiting in the ready queue", "Time from request submission until first response", "Total time to execute a process from submission to completion", "Time the CPU is busy"],
+  ans: 2, exp: "Turnaround Time = total amount of time to execute a particular process (from submission to completion)." },
+
+{ q: "Response time is defined as:",
+  opts: ["Total time to complete a process", "Time a process waits in the ready queue", "Time from when a request is submitted until the first response is produced", "Time for a context switch"],
+  ans: 2, exp: "Response Time = time from when a request is submitted until the first response is produced (important for interactive/time-sharing systems)." },
+
+{ q: "The optimization goals for scheduling include (choose ALL correct):",
+  opts: ["Maximize CPU utilization and throughput; Minimize turnaround, waiting, and response time", "Minimize CPU utilization; Maximize waiting time", "Keep all processes waiting equally", "Maximize turnaround time"],
+  ans: 0, exp: "Optimization: MAX CPU utilization, MAX throughput, MIN turnaround time, MIN waiting time, MIN response time." },
+
+{ q: "In FCFS scheduling with arrival order P1(24ms), P2(3ms), P3(3ms), the average waiting time is:",
+  opts: ["3 ms", "17 ms", "10 ms", "27 ms"],
+  ans: 1, exp: "P1 waits 0, P2 waits 24, P3 waits 27. Average = (0+24+27)/3 = 51/3 = 17 ms." },
+
+{ q: "The Convoy Effect in FCFS occurs when:",
+  opts: ["Short processes get priority over long ones", "Short processes are stuck waiting behind a long process", "All processes arrive at the same time", "The CPU is idle too long"],
+  ans: 1, exp: "Convoy Effect: short processes must wait for a long process to finish, reducing overall efficiency. FCFS is non-preemptive so short jobs get stuck." },
+
+{ q: "SJF scheduling is optimal because:",
+  opts: ["It is the simplest algorithm", "It gives the minimum average waiting time for a given set of processes", "It prevents starvation", "It always uses preemption"],
+  ans: 1, exp: "SJF is optimal in that it gives the minimum average waiting time for a given set of processes." },
+
+{ q: "In Preemptive SJF, if a new process arrives with a burst time shorter than the remaining time of the current process, what happens?",
+  opts: ["The new process waits", "The current process is preempted and the new process gets the CPU", "Nothing changes", "The new process is rejected"],
+  ans: 1, exp: "Preemptive SJF (SRTF - Shortest Remaining Time First): if a new process arrives with shorter burst than remaining time of current process, current is preempted." },
+
+{ q: "SRTF stands for:",
+  opts: ["Shortest Run-Time First", "Shortest Remaining Time First", "Sequential Round-Time Function", "System Resource Task First"],
+  ans: 1, exp: "SRTF = Shortest Remaining Time First — it is the preemptive version of SJF." },
+
+{ q: "In Priority Scheduling, 'starvation' refers to:",
+  opts: ["The CPU being idle", "Low priority processes that may never execute because high priority processes keep arriving", "Memory running out", "Processes waiting for I/O"],
+  ans: 1, exp: "Starvation: low priority processes may never get the CPU because higher priority processes keep arriving." },
+
+{ q: "The solution to starvation in Priority Scheduling is:",
+  opts: ["Round Robin", "Aging — gradually increasing the priority of waiting processes over time", "FCFS override", "Reducing time quantum"],
+  ans: 1, exp: "Aging: as time progresses, increase the priority of low-priority processes so they eventually get executed." },
+
+{ q: "In Round Robin (RR) scheduling, each process gets:",
+  opts: ["CPU until it completes", "A fixed time quantum, then is preempted and added to the end of the ready queue", "CPU based on priority", "CPU based on burst time"],
+  ans: 1, exp: "RR: each process gets a small unit of CPU time (time quantum, usually 10-100ms). After the quantum expires, the process is preempted and goes to the end of the ready queue." },
+
+{ q: "In RR with n processes and time quantum q, no process waits more than:",
+  opts: ["q time units", "(n-1)q time units", "nq time units", "q/n time units"],
+  ans: 1, exp: "In RR, with n processes and time quantum q, no process waits more than (n-1)q time units before getting the CPU." },
+
+{ q: "If the time quantum in RR is very large, RR behaves like:",
+  opts: ["SJF", "Priority Scheduling", "FCFS (each process runs to completion before next)", "SRTF"],
+  ans: 2, exp: "If q is very large, RR degenerates to FCFS — each process runs to completion before being 'preempted'. q large → FIFO." },
+
+{ q: "If the time quantum in RR is very small, what problem arises?",
+  opts: ["Starvation of long processes", "Context switch overhead becomes too high relative to useful work", "No process ever gets the CPU", "FCFS behavior"],
+  ans: 1, exp: "If q is very small, context switch overhead becomes too high — the CPU spends more time switching than executing. q must be large relative to context switch time." },
+
+{ q: "In SJF (non-preemptive) with P1(0ms,7), P2(2ms,4), P3(4ms,1), P4(5ms,4), the average waiting time is approximately:",
+  opts: ["4 ms", "7 ms", "3 ms", "6.5 ms"],
+  ans: 0, exp: "Non-preemptive SJF: P1 runs 0-7, P3 runs 7-8 (shortest), P2 runs 8-12, P4 runs 12-16. Wait: P1=0, P2=6, P3=3, P4=7. Avg = (0+6+3+7)/4 = 4 ms." },
+
+{ q: "SJF can be considered a special case of Priority Scheduling where priority is:",
+  opts: ["Process ID", "Arrival time", "Predicted next CPU burst time (shorter = higher priority)", "Memory usage"],
+  ans: 2, exp: "SJF is a priority scheduling where priority = predicted next CPU burst time. Shorter burst = higher priority." },
+
+{ q: "The CPU scheduler selects from processes in which queue?",
+  opts: ["Job Queue", "Device Queue", "Ready Queue (processes in memory ready to execute)", "Waiting Queue"],
+  ans: 2, exp: "The CPU Scheduler (Short-Term Scheduler) selects from among the processes in the ready queue — processes in memory that are ready to execute." },
+
+{ q: "Exponential Averaging for SJF is used to:",
+  opts: ["Calculate exact burst times", "Estimate the length of the next CPU burst using previous burst history", "Sort processes by priority", "Calculate context switch time"],
+  ans: 1, exp: "Since we can't know future burst times, exponential averaging uses the length of previous CPU bursts to estimate/predict the next one." },
+
+{ q: "RR typically has a higher average turnaround time than SJF, but better:",
+  opts: ["CPU utilization", "Throughput", "Response time (interactive feel)", "Memory usage"],
+  ans: 2, exp: "RR has higher average turnaround than SJF but better response time — each process gets the CPU quickly in rotation, making the system feel more responsive." },
+
+]},
+
+{ section: "Mixed — Tricky Cross-Topic MCQs", tag: "MIXED", questions: [
+
+{ q: "Which part of the OS is the first to run after the bootstrap program?",
+  opts: ["The GUI", "The kernel", "The compiler", "The device drivers only"],
+  ans: 1, exp: "The bootstrap program loads and starts the OS kernel. The kernel is the core OS program that then runs and manages everything." },
+
+{ q: "What is the key difference between a Program and a Process?",
+  opts: ["A program uses more memory", "A program is a passive entity (code on disk); a process is an active entity (program in execution)", "A process is stored on disk", "There is no difference"],
+  ans: 1, exp: "A program is a passive entity — code sitting on disk. A process is an active entity — a program in execution, with resources allocated to it." },
+
+{ q: "Two running instances of the same program (e.g., two Chrome windows) are:",
+  opts: ["The same process", "Two separate processes — same code, but separate data, heap, and stack", "Two threads of one process", "Identical in every way"],
+  ans: 1, exp: "Two instances of the same program = two separate processes. They share the same code but have separate data, heap, and stack." },
+
+{ q: "Which scheduling algorithm can cause the Convoy Effect?",
+  opts: ["Round Robin", "SJF", "FCFS", "Priority with Aging"],
+  ans: 2, exp: "FCFS can cause the Convoy Effect — short processes stuck waiting behind a long process since FCFS is non-preemptive." },
+
+{ q: "A process moves from the Running state to the Ready state when:",
+  opts: ["It requests an I/O operation", "Its time quantum expires (preemptive scheduling)", "It terminates", "It is newly created"],
+  ans: 1, exp: "Running → Ready: time quantum expires (preemptive), or a higher priority process arrives. Running → Waiting: I/O request or waiting for event." },
+
+{ q: "Context Data in the PCB refers to:",
+  opts: ["The program's source code", "Data present in the CPU registers while the process was running (saved on context switch)", "List of open files", "Memory addresses"],
+  ans: 1, exp: "Context Data: the values present in CPU registers when the process was running, saved during a context switch so the process can be resumed correctly." },
+
+{ q: "In IPC, which model requires the OS kernel to be involved on EVERY data exchange?",
+  opts: ["Shared Memory (after setup)", "Message Passing (every send/receive requires a system call)", "Direct Memory Access", "Thread communication"],
+  ans: 1, exp: "Message Passing requires kernel intervention on every send/receive (system calls). Shared Memory only needs kernel involvement to set up the shared region." },
+
+{ q: "The degree of multiprogramming refers to:",
+  opts: ["The number of CPUs in the system", "The maximum number of processes a CPU can accommodate efficiently (controlled by Long-Term Scheduler)", "The number of threads per process", "The clock speed of the processor"],
+  ans: 1, exp: "Degree of multiprogramming = the maximum number of processes in memory. Controlled by the Long-Term Scheduler." },
+
+{ q: "Which type of thread has the OS knowing NOTHING about it?",
+  opts: ["Kernel-level thread", "User-level thread (implemented in user libraries, kernel sees it as single-threaded)", "Green thread (special case)", "Java thread"],
+  ans: 1, exp: "User-level threads: managed entirely by user-level libraries. The kernel knows nothing about them and manages the process as if it were single-threaded." },
+
+{ q: "For high-availability service that survives failures, which system type is used?",
+  opts: ["Single Processor System", "Clustered System", "Embedded System", "Handheld System"],
+  ans: 1, exp: "Clustered Systems provide high-availability service that survives failures, using hot-standby (asymmetric) or mutual monitoring (symmetric) arrangements." },
+
+{ q: "In FCFS, if arrival order is P2(3ms), P3(3ms), P1(24ms), average waiting time is:",
+  opts: ["17 ms", "3 ms", "10 ms", "8 ms"],
+  ans: 1, exp: "P2 waits 0, P3 waits 3, P1 waits 6. Average = (0+3+6)/3 = 3 ms. Much better than if P1 runs first!" },
+
+{ q: "Which kernel structure has all OS services in one large block?",
+  opts: ["Microkernel", "Layered", "Monolithic", "Modular"],
+  ans: 2, exp: "Monolithic kernel: all OS services run in kernel space as one large program. Fast but difficult to maintain. Examples: early Linux, early UNIX." },
+
+{ q: "Which kernel structure runs most OS services in user space, using message passing between them?",
+  opts: ["Monolithic", "Layered", "Modular", "Microkernel"],
+  ans: 3, exp: "Microkernel: only essential services in kernel. Other OS services run as user-space processes, communicating via message passing." },
+
+{ q: "A handheld system OS must prioritize:",
+  opts: ["Maximum graphics performance", "Efficient memory management, not burdening the processor, and I/O interface design", "Running as many processes as possible", "Unlimited storage"],
+  ans: 1, exp: "Handheld OS requirements: efficient memory management (limited RAM), not burdening the slow processor, and design of I/O interface for small screens." },
+
+{ q: "The Short-Term Scheduler runs much more frequently than the Long-Term Scheduler because:",
+  opts: ["It manages more processes", "It must select a new process for the CPU very frequently (milliseconds); LTS runs less often (seconds to minutes)", "It uses more memory", "It handles I/O interrupts"],
+  ans: 1, exp: "Short-Term Scheduler: must run very frequently (every few ms) to select next process. Long-Term Scheduler: runs much less frequently — can afford more time to select." },
+
+]},
+
+];
+
+// Flatten and render
+let globalNum = 0;
+const container = document.getElementById('mcqs');
+
+data.forEach((sec, si) => {
+  // Section header
+  const sh = document.createElement('div');
+  sh.className = 'section-header';
+  sh.innerHTML = `<span class="section-pill">${sec.tag}</span><div><div class="section-title">${sec.section}</div></div>`;
+  container.appendChild(sh);
+
+  sec.questions.forEach((q, qi) => {
+    globalNum++;
+    const letters = ['A','B','C','D'];
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+
+    const optHtml = q.opts.map((o,i)=>`
+      <div class="option ${i===q.ans?'correct':''}">
+        <span class="opt-letter">${letters[i]}.</span>
+        <span>${o}</span>
+      </div>`).join('');
+
+    card.innerHTML = `
+      <div class="q-line">
+        <span class="q-num">Q${globalNum}.</span>
+        <span class="q-text">${q.q}</span>
+      </div>
+      <div class="options">${optHtml}</div>
+      <div class="answer-tag">✓ ${letters[q.ans]}. ${q.opts[q.ans]}</div>
+      <button class="toggle-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent.includes('SHOW')?'HIDE EXPLANATION':'SHOW EXPLANATION'">SHOW EXPLANATION</button>
+      <div class="explanation">${q.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+});
+
+document.getElementById('total').textContent = globalNum;
+document.getElementById('qbadge').textContent = globalNum + ' Qs';
+
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('prog').style.width = p + '%';
+});
+</script>
+</body>
+</html>
